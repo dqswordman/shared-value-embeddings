@@ -1,5 +1,7 @@
 # Reproducing the reported results
 
+In the paired plot, subtract shared-city error from cycle error. Positive values mean that the shared-city plan reconstructs the vector more accurately. The intervals are simultaneous within the reported family. State identification and fact retrieval have separate outcome tables.
+
 **Beyond Pairwise Overlap: Shared-Value Observations for Compositional Text Embeddings** · Wenzhang Du · v1.0.1
 
 The independent unit is a synthetic world. The replay groups each world’s measurements together before comparing observation plans, and uses shared bootstrap draws for their uncertainty intervals. Use the same released measurements to inspect state identification and query ranking separately.
@@ -29,3 +31,7 @@ The primary comparison pairs 2,048 synthetic worlds. A 512-world Qwen check uses
 The [observation design](../code/design_reference.py) and [rendering, relevance and ranking](../code/query_reference.py) modules define the finite task. The [original paired inference implementation](../code/paired_intervals.py) computes ordinary and simultaneous uncertainty. The CPU method check recovers the eight primary comparisons and their family-wise 95% intervals from the 2,048 world-level paired records using 10,000 shared draws.
 
 Run `python -B check_methods.py`. [Method guide](methods.md)
+
+## Redraw the paired comparison
+
+Run `python scripts/render_paired_comparison.py` from the repository root with Matplotlib installed. The script reads the saved result tables and produces the editable SVG and the PNG used in the current web report.

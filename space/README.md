@@ -1,6 +1,6 @@
 ---
 title: Shared-value embeddings
-short_description: Compare 23-state observation plans for text embeddings
+short_description: Compare two ways to observe 23 of 64 directory versions
 emoji: 🧭
 colorFrom: blue
 colorTo: gray
@@ -20,7 +20,7 @@ pinned: false
 
 **Wenzhang Du** · Open Research Reports · v1.0.1
 
-Choose the encoder and text format to compare two plans that each observe 23 directory versions. One plan follows a city shared by three edits. Inspect both reconstruction error and the chance of identifying the correct version among 22 candidates.
+Choose an encoder and text format. Compare the reconstruction error after the same 23 observations, then inspect how often the reconstructed vector retrieves the right directory version from 22 candidates.
 
 [Manuscript PDF](https://dqswordman.github.io/assets/reports/shared-value-embeddings/manuscript.pdf) · [Technical report](https://dqswordman.github.io/technical-reports/shared-value-embeddings/) · [中文技术报告](https://dqswordman.github.io/zh/technical-reports/shared-value-embeddings/) · [GitHub](https://github.com/dqswordman/shared-value-embeddings) · [Frozen release](https://github.com/dqswordman/shared-value-embeddings/releases/tag/v1.0.1)
 
