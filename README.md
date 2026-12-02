@@ -2,7 +2,9 @@
 
 **Wenzhang Du** · [Open Research Reports](https://dqswordman.github.io/open-research/) · November 2026
 
-Two observation plans encode 23 of 64 possible directory versions. Their reconstruction rule is identical. On 2,048 synthetic worlds written as atomic facts, observing triples that share one city cut normalized error by 53.4% for BGE and 36.0% for E5 relative to a cycle of pairwise overlaps. The release also evaluates identifying a version and retrieving a fact.
+Two plans encode 23 directory versions and induce the same pairwise overlap graph. Choosing triples of edits that share a city lowers normalized reconstruction error by 53.4% for BGE and 36.0% for E5 on 2,048 atomic-text worlds. Directory identification and retrieval of a requested fact have different outcomes.
+
+[English report PDF](docs/report.en.pdf) · [中文技术报告 PDF](docs/report.zh.pdf)
 
 [Manuscript PDF](paper/manuscript.pdf) · [Technical report](https://dqswordman.github.io/technical-reports/shared-value-embeddings/) · [中文技术报告](https://dqswordman.github.io/zh/technical-reports/shared-value-embeddings/) · [Interactive explorer](https://huggingface.co/spaces/DQSWORDMAN/shared-value-embeddings) · [Download v1.0.1](https://github.com/dqswordman/shared-value-embeddings/releases/tag/v1.0.1)
 

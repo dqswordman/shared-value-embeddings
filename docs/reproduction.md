@@ -1,6 +1,6 @@
 # Reproducing the reported results
 
-In the paired plot, subtract shared-city error from cycle error. Positive values mean that the shared-city plan reconstructs the vector more accurately. The intervals are simultaneous within the reported family. State identification and fact retrieval have separate outcome tables.
+Compare graphs on the same worlds and keep the encoder and rendering fixed. The primary table gives normalized error and state retrieval. For intervals, retain the paper’s joint family of eight contrasts.
 
 **Beyond Pairwise Overlap: Shared-Value Observations for Compositional Text Embeddings** · Wenzhang Du · v1.0.1
 

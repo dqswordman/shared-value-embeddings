@@ -1,21 +1,25 @@
 {
   "article": {
-    "version": "1.0.3",
+    "version": "1.1.0",
     "published": "2026-11-21",
     "updated": "2026-12-01",
     "updateNote": {
-      "en": "This edition names the comparison and its unit at the point where each result is interpreted. Figure captions identify how the paired observations were formed.",
-      "zh": "本版在解读结果处说明比较对象和计量单位，图注交代哪些观测构成配对。"
+      "en": "Equal-budget reconstruction, directory identification and fact retrieval have separate readouts.",
+      "zh": "固定观测预算，分别报告向量重建、目录识别与事实查询。"
+    },
+    "downloads": {
+      "en": "assets/reports/shared-value-embeddings/report.en.pdf",
+      "zh": "assets/reports/shared-value-embeddings/report.zh.pdf"
     }
   },
   "locales": {
     "en": {
-      "title": "Which 23 observations help recover a text embedding?",
-      "summary": "Each directory has 64 possible versions produced by six binary edits. Two designs encode 23 versions each and use the same rule to estimate the rest. On 2,048 synthetic worlds written as atomic facts, observing triples with one shared city reduced normalized reconstruction error by 53.4% for BGE and 36.0% for E5 relative to a cycle of pairwise overlaps. The ranking of individual facts has its own evaluation."
+      "title": "A shared city improves reconstruction even when the overlap graph is identical",
+      "summary": "Three edits can overlap pairwise in exactly the same pattern while sharing either one common city or three different cities. With the same 23 observations and quadratic decoder, sampling shared-city triples cut normalized embedding error by 53.4% for BGE and 36.0% for E5 on 2,048 synthetic directories written as individual facts. On compressed E5 records it also improved directory identification by 15.80 percentage points, while balanced fact-query nDCG@5 fell slightly. Choosing the observations depends on what will be retrieved."
     },
     "zh": {
-      "title": "选择哪 23 次观测有助于恢复文本嵌入？",
-      "summary": "六项二元编辑能产生 64 种目录版本。两种方案各编码 23 种，用同一规则估计其余版本。在 2,048 个以独立事实句书写的合成世界中，相比两两重叠成环，观测三项编辑共用同一城市的组合，使 BGE 和 E5 的归一化重建误差分别降低 53.4% 和 36.0%。单个事实的检索排序另有独立的评估指标。"
+      "title": "重叠图相同，观测共享城市的编辑仍能改善嵌入重建",
+      "summary": "三项编辑可以画出相同的两两重叠图，却分别共享一个城市或在三个不同城市相交。固定 23 次观测和同一个二次重建器，在 2,048 个按单条事实书写的合成目录上，观测共用城市的三项编辑，使 BGE 和 E5 的归一化重建误差分别降低 53.4% 和 36.0%。在压缩写法的 E5 目录中，识别正确目录的比例还提高了 15.80 个百分点，但按事实查询的平衡 nDCG@5 略有下降。选择观测方案要看最后检索的是什么。"
     }
   },
   "keywords": [
@@ -54,15 +58,17 @@
     {
       "id": "worked-example",
       "title": {
-        "en": "Three swaps with a shared city or three different overlaps",
-        "zh": "三项交换共享一个城市，或形成三个不同的重叠"
+        "en": "Two triangles encode different shared values",
+        "zh": "同样的三角形可以隐藏不同的共享值"
       },
       "paragraphs": {
         "en": [
-          "Swap Dublin with Accra in the residence field, Dublin with Seoul in the work field and Dublin with Athens in the study field. All three swaps touch Dublin. Now replace only the last swap with Accra–Seoul. Every pair of swaps still touches a common city, but each pair meets at a different one. A diagram with one edge per overlapping pair shows the same triangle in both cases."
+          "Guo and colleagues evaluate compositionality by reconstructing embeddings of unseen combinations. This study holds the reconstruction rule and observation count fixed and varies which combinations are available to it. The difference disappears if an edit is represented only by the set of other edits it touches.",
+          "Swap Dublin with Accra in residence, Dublin with Seoul at work, and Dublin with Athens in study. Each swap includes Dublin. Replace only the last swap with Accra–Seoul. Every pair of edits still overlaps, but the overlaps now occur at three different cities. Both graphs are triangles. The observation designs distinguish them by the identities of the shared values."
         ],
         "zh": [
-          "把居住地字段中的都柏林与阿克拉对换，工作地字段中的都柏林与首尔对换，学习地字段中的都柏林与雅典对换。三次交换都涉及都柏林。现在只改最后一次，换成阿克拉与首尔。三次交换仍然两两有交集，但每一对相交在不同的城市。若只给相交的交换连一条边，两种情形画出来都是三角形。"
+          "Guo 等人通过重建未见过的属性组合来检验嵌入的组合性。这项研究固定重建规则和观测数量，只改变向重建器提供哪些组合。如果只记录一项编辑跟哪些其他编辑相交，这个差别就会消失。",
+          "分别在居住地、工作地和学习地字段交换“都柏林与阿克拉”“都柏林与首尔”“都柏林与雅典”。三次都涉及都柏林。只把最后一次改为交换阿克拉与首尔，三项编辑仍然两两相交，但交点已经是三个不同的城市。两张图都是三角形，观测方案靠相交处的具体取值区分它们。"
         ]
       },
       "blocks": [
@@ -72,8 +78,8 @@
           "width": 1360,
           "height": 952,
           "caption": {
-            "en": "Figure 1. In the star, one city belongs to all three swaps. In the cycle, each pair of swaps shares a different city. Counting the pairs that overlap gives the same answer in both panels.",
-            "zh": "图 1。星形方案里有一座城市贯穿三次交换。环形方案里，每一对交换共享的城市都不同。两图中相交的交换对数相同。"
+            "en": "Both triples have the same triangular overlap graph. Only the shared-city triple has one city common to all three swaps. The experiment changes which triple is observed under the same 23-version budget.",
+            "zh": "两组三次交换都有相同的三角形重叠图，只有一种让同一城市同时出现在三项交换中。实验在相同的 23 次观测预算内改变观测哪种组合。"
           },
           "alt": {
             "en": "City swaps sharing one value compared with a cycle of pairwise-shared cities.",
@@ -86,17 +92,17 @@
     {
       "id": "design",
       "title": {
-        "en": "Two designs with the same observation budget",
-        "zh": "观测预算相同的两种设计"
+        "en": "What stays fixed in the 23-observation comparison",
+        "zh": "23 次观测的比较固定了哪些条件"
       },
       "paragraphs": {
         "en": [
-          "Six binary edits define 64 versions of each four-person directory. Star23 and Cycle23 encode 23 states each and use the same quadratic reconstruction rule for the remaining states. The experiment varies which joint edits are observed while keeping the number of observations, target states and decoder fixed. Two renderings express the same facts as atomic sentences or compressed prose.",
-          "BGE-small and E5-small encode 2,048 synthetic test worlds. Three measures answer different questions. Normalized mean squared error measures distance to the true embedding. R22 asks whether the reconstruction identifies the correct directory among 22 candidates. Balanced query ranking asks whether a user seeking a fact retrieves the right record."
+          "Six binary edits create 64 versions of each four-person directory. Both designs encode 23 versions and feed the resulting vectors into the same quadratic estimator to reconstruct target versions. One plan observes triples sharing a city, the other observes triples whose pairwise intersections form a cycle. Each world supplies both designs and both text renderings, atomic facts and compressed prose.",
+          "Vector error measures distance to the native embedding. Directory identification asks whether the recovered vector retrieves the correct version among 22 candidates. The query test instead ranks records for a requested fact. Pairing worlds permits a direct comparison on each endpoint without assuming that all three endpoints reward the same change."
         ],
         "zh": [
-          "四人名录上的六个二元编辑产生 64 个状态。Star23 和 Cycle23 各编码 23 个状态，均用同一二次重建规则推算其他状态。实验改变联合观测的选择，同时固定观测数、目标状态和解码器。两种文本形式分别以原子句和压缩语句表述同一组事实。",
-          "BGE-small 和 E5-small 各编码 2,048 个合成测试世界。三种指标分别回答三个问题。归一化均方误差衡量重建向量与真实向量的距离。R22 检查能否从 22 个候选中认出正确的名录版本。均衡查询排序则检查，按一项事实搜索时，相关记录排在什么位置。"
+          "每个四人目录有六项二元编辑，共 64 个版本。两套方案都编码 23 个版本，再用同一二次估计器重建目标版本。一套观测共用同一城市的三项编辑，另一套观测两两交点成环的三项编辑。每个合成世界同时提供两种方案以及逐条事实、压缩文字两种写法。",
+          "向量误差衡量重建值到原生嵌入的距离。目录识别检验能否从 22 个候选版本中找对目标。事实查询则根据用户要找的事实给记录排序。每个世界都经历两种方案，所以三项指标可以各自配对比较。"
         ]
       },
       "blocks": []
@@ -104,15 +110,17 @@
     {
       "id": "results",
       "title": {
-        "en": "Reconstruction and identification on unseen states",
-        "zh": "未见状态的重建与辨认"
+        "en": "Smaller errors and higher identification rates under two renderings",
+        "zh": "两种写法下，误差下降，目录识别率提高"
       },
       "paragraphs": {
         "en": [
-          "Hold the encoder, text format, 23-observation budget and target states fixed. Comparing all 2,048 worlds in pairs gives lower reconstruction error for the shared-city design with both encoders and both text formats. On compressed records, exact identification among 22 candidates improves by 15.45 percentage points for BGE and 15.80 for E5. The Qwen check uses 512 preselected worlds from this pool."
+          "On atomic text, normalized mean squared error falls from 0.02657 to 0.01238 for BGE and from 0.02367 to 0.01514 for E5. These are relative reductions of 53.4% and 36.0%. Each estimate pairs the same 2,048 worlds under the same encoder and text rendering. The error differences in the figure are absolute, with simultaneous intervals across the registered family of eight contrasts.",
+          "Compression makes directory identification harder for the cycle design. Using shared-city triples raises top-one identification from 78.10% to 93.55% for BGE and from 77.83% to 93.63% for E5. A Qwen check uses 512 worlds preselected from the same pool, so it supplies another encoder comparison on overlapping data."
         ],
         "zh": [
-          "比较时固定编码器、文本格式、23 次观测的预算和目标状态。在 2,048 个世界内逐一配对，共享城市方案在两种编码器与两种文本格式上都降低了重建误差。对压缩格式，在 22 个候选中准确辨认目标状态的概率分别提高 15.45 个百分点（BGE）与 15.80 个百分点（E5）。Qwen 核查使用同一批世界中预先选定的 512 个。"
+          "在逐条事实写法下，BGE 的归一化均方误差从 0.02657 降到 0.01238，E5 从 0.02367 降到 0.01514，分别相对下降 53.4% 和 36.0%。每项估计都在相同编码器和写法下配对比较 2,048 个世界。图中显示的是误差绝对差，区间对预设的八项比较同时覆盖。",
+          "压缩写法使环形方案更难区分目录版本。改用共享城市方案，BGE 的首位识别率从 78.10% 升至 93.55%，E5 从 77.83% 升至 93.63%。Qwen 的核验取自同一批世界中预选的 512 个，因此提供的是重叠样本上的另一个编码器对照。"
         ]
       },
       "blocks": [
@@ -181,17 +189,17 @@
     {
       "id": "queries",
       "title": {
-        "en": "Ranking a requested fact",
-        "zh": "检索一个指定事实"
+        "en": "Scope of the gain for fact retrieval",
+        "zh": "目录识别的优势能否延伸到事实检索"
       },
       "paragraphs": {
         "en": [
-          "On BGE embeddings of atomic text, nDCG@5 rises by 0.12424 percentage points for same-entity queries and falls by 0.03569 points for different-entity queries. On compressed E5 text, the shared-city design identifies the right directory 15.80 points more often, yet balanced query nDCG@5 falls by 0.03542 percentage points. An index chosen for state identification therefore still needs evaluation on the queries it will serve.",
-          "The 23-state design, four-person directories and fixed checkpoints define this evidence. The Qwen comparison reuses a subset of the same world pool. Natural documents, larger edit systems and additional independent pools would test how far the shared-value pattern extends."
+          "On BGE atomic text, nDCG@5 gains 0.12424 percentage points for queries about the same entity and loses 0.03569 for queries about a different entity. On compressed E5, the 15.80-point identification gain coexists with a 0.03542-point drop in balanced query nDCG@5. The sign depends on the retrieval objective. The query changes are reported in percentage points.",
+          "The evidence concerns controlled four-person directories, six binary changes and fixed encoders. Equivalent spellings of this particular edit pattern can test its stability. Natural documents and larger edit systems require separate evaluation because their dependencies need not share this structure."
         ],
         "zh": [
-          "对于 BGE 的单句文本嵌入，同实体查询的 nDCG@5 提高 0.12424 个百分点，跨实体查询下降 0.03569 个百分点。对 E5 的压缩文本，共同城市方案辨认正确名录的成功率提高了 15.80 个百分点，均衡查询的 nDCG@5 却下降了 0.03542 个百分点。即使按版本识别效果选好了索引，也还需要用实际要处理的查询检验它。",
-          "证据来自固定检查点、四人名录和特定的 23 状态方案。Qwen 比较沿用了原测试池的子集。自然文档、更大的编辑空间及独立世界池将检验这一规律的外推范围。"
+          "BGE 编码逐条事实时，同实体查询的 nDCG@5 增加 0.12424 个百分点，异实体查询减少 0.03569 个百分点。对压缩写法的 E5，目录识别提高 15.80 个百分点的同时，平衡查询 nDCG@5 下降 0.03542 个百分点。两项指标的比较对象不同，连变化的方向也可能不同。",
+          "这些结果来自四人合成目录、六项二元编辑及固定编码器。改变同一编辑模式的表达可以检查稳定性。自然文档和更大的编辑系统可能具有不同的依赖关系，需要另行评估。"
         ]
       },
       "blocks": []
@@ -199,17 +207,15 @@
     {
       "id": "reproduction",
       "title": {
-        "en": "Recalculate the paired world-level comparisons",
-        "zh": "按世界复算配对差值"
+        "en": "Recompute error and identification by world",
+        "zh": "以世界为单位复算误差和识别率"
       },
       "paragraphs": {
         "en": [
-          "The CPU replay reads the released scalar measurements and averages the six conditions within each world before comparing designs. It verifies the eight primary contrasts and reconstructs the paired interval for 512 Qwen worlds using the original 10,000 bootstrap draws. The archive supplies the synthetic inputs, observation designs, calibration choices and saved rankings. Encoding new text requires the corresponding encoder.",
-          "Using the original inference code and shared bootstrap draws, the 2,048 paired worlds also reproduce all eight simultaneous 95% intervals. The family-wise critical value is 2.70526."
+          "Average the six conditions within each world before comparing observation designs. The released scalar measurements and shared bootstrap indices recover the eight primary contrasts and their simultaneous 95% intervals. The accompanying records also contain the original fact-query rankings, so a reader can evaluate the downstream difference directly."
         ],
         "zh": [
-          "CPU 回放读取公开的标量测量，在每个世界内先平均六个条件，再比较两种方案。它核对八项主要对照，并用原来的 10,000 次自助抽样重建 512 个 Qwen 世界的配对区间。归档提供合成输入、观测方案、校准选择和排序记录。为新文本计算嵌入时需要相应的编码器。",
-          "用原统计实现对 2,048 个配对世界做同一组自助抽样，可以恢复全部八项同时 95% 区间；整组的临界值为 2.70526。"
+          "先在同一世界内对六个条件求平均，再比较观测方案。用公开的标量测量和共用的自助抽样索引，可以恢复八项主比较及其同时 95% 区间。配套记录还保留原始事实查询排序，可直接核对下游差值。"
         ]
       },
       "blocks": [
@@ -255,6 +261,13 @@
         "zh": "方法源码与核验说明"
       },
       "url": "https://github.com/dqswordman/shared-value-embeddings/blob/v1.0.1/docs/methods.md"
+    },
+    {
+      "label": {
+        "en": "Guo et al., Quantifying Compositionality of Classic and State-of-the-Art Embeddings",
+        "zh": "Guo 等人，未见组合的嵌入重建与评估"
+      },
+      "url": "https://aclanthology.org/2025.findings-emnlp.1206/"
     }
   ],
   "artifact": {

@@ -1,36 +1,40 @@
-# 选择哪 23 次观测有助于恢复文本嵌入？
+# 重叠图相同，观测共享城市的编辑仍能改善嵌入重建
 
-Beyond Pairwise Overlap: Shared-Value Observations for Compositional Text Embeddings
+Wenzhang Du · v1.1.0 · 2026-12-01
 
-Wenzhang Du · 开放研究报告 · v1.0.3 · 2026-12-01
+[下载报告 PDF](report.zh.pdf)
 
-六项二元编辑能产生 64 种目录版本。两种方案各编码 23 种，用同一规则估计其余版本。在 2,048 个以独立事实句书写的合成世界中，相比两两重叠成环，观测三项编辑共用同一城市的组合，使 BGE 和 E5 的归一化重建误差分别降低 53.4% 和 36.0%。单个事实的检索排序另有独立的评估指标。
+三项编辑可以画出相同的两两重叠图，却分别共享一个城市或在三个不同城市相交。固定 23 次观测和同一个二次重建器，在 2,048 个按单条事实书写的合成目录上，观测共用城市的三项编辑，使 BGE 和 E5 的归一化重建误差分别降低 53.4% 和 36.0%。在压缩写法的 E5 目录中，识别正确目录的比例还提高了 15.80 个百分点，但按事实查询的平衡 nDCG@5 略有下降。选择观测方案要看最后检索的是什么。
 
-## 三项交换共享一个城市，或形成三个不同的重叠
+## 同样的三角形可以隐藏不同的共享值
 
-把居住地字段中的都柏林与阿克拉对换，工作地字段中的都柏林与首尔对换，学习地字段中的都柏林与雅典对换。三次交换都涉及都柏林。现在只改最后一次，换成阿克拉与首尔。三次交换仍然两两有交集，但每一对相交在不同的城市。若只给相交的交换连一条边，两种情形画出来都是三角形。
+Guo 等人通过重建未见过的属性组合来检验嵌入的组合性。这项研究固定重建规则和观测数量，只改变向重建器提供哪些组合。如果只记录一项编辑跟哪些其他编辑相交，这个差别就会消失。
+
+分别在居住地、工作地和学习地字段交换“都柏林与阿克拉”“都柏林与首尔”“都柏林与雅典”。三次都涉及都柏林。只把最后一次改为交换阿克拉与首尔，三项编辑仍然两两相交，但交点已经是三个不同的城市。两张图都是三角形，观测方案靠相交处的具体取值区分它们。
 
 ![三条边共享一座城市与每两条边共享不同城市的对照。](../figures/design.png)
 
-图 1。星形方案里有一座城市贯穿三次交换。环形方案里，每一对交换共享的城市都不同。两图中相交的交换对数相同。
+两组三次交换都有相同的三角形重叠图，只有一种让同一城市同时出现在三项交换中。实验在相同的 23 次观测预算内改变观测哪种组合。
 
-[原始资料](https://github.com/dqswordman/shared-value-embeddings/blob/v1.0.1/figures/design.pdf)
+[来源](https://github.com/dqswordman/shared-value-embeddings/blob/v1.0.1/figures/design.pdf)
 
-## 观测预算相同的两种设计
+## 23 次观测的比较固定了哪些条件
 
-四人名录上的六个二元编辑产生 64 个状态。Star23 和 Cycle23 各编码 23 个状态，均用同一二次重建规则推算其他状态。实验改变联合观测的选择，同时固定观测数、目标状态和解码器。两种文本形式分别以原子句和压缩语句表述同一组事实。
+每个四人目录有六项二元编辑，共 64 个版本。两套方案都编码 23 个版本，再用同一二次估计器重建目标版本。一套观测共用同一城市的三项编辑，另一套观测两两交点成环的三项编辑。每个合成世界同时提供两种方案以及逐条事实、压缩文字两种写法。
 
-BGE-small 和 E5-small 各编码 2,048 个合成测试世界。三种指标分别回答三个问题。归一化均方误差衡量重建向量与真实向量的距离。R22 检查能否从 22 个候选中认出正确的名录版本。均衡查询排序则检查，按一项事实搜索时，相关记录排在什么位置。
+向量误差衡量重建值到原生嵌入的距离。目录识别检验能否从 22 个候选版本中找对目标。事实查询则根据用户要找的事实给记录排序。每个世界都经历两种方案，所以三项指标可以各自配对比较。
 
-## 未见状态的重建与辨认
+## 两种写法下，误差下降，目录识别率提高
 
-比较时固定编码器、文本格式、23 次观测的预算和目标状态。在 2,048 个世界内逐一配对，共享城市方案在两种编码器与两种文本格式上都降低了重建误差。对压缩格式，在 22 个候选中准确辨认目标状态的概率分别提高 15.45 个百分点（BGE）与 15.80 个百分点（E5）。Qwen 核查使用同一批世界中预先选定的 512 个。
+在逐条事实写法下，BGE 的归一化均方误差从 0.02657 降到 0.01238，E5 从 0.02367 降到 0.01514，分别相对下降 53.4% 和 36.0%。每项估计都在相同编码器和写法下配对比较 2,048 个世界。图中显示的是误差绝对差，区间对预设的八项比较同时覆盖。
 
 ![四项配对比较中，共享城市方案的归一化嵌入重建误差均较低。](../figures/paired-comparison.png)
 
 点为 2,048 个配对世界上环形方案减共享城市方案的误差，正值表示共享城市方案误差较低。线段是预设八项比较族的同时 95% 区间，右侧数值为 NMSE 绝对差。
 
-[原始资料](https://github.com/dqswordman/shared-value-embeddings/blob/v1.0.1/reference/primary_contrasts.csv)
+[来源](https://github.com/dqswordman/shared-value-embeddings/blob/v1.0.1/reference/primary_contrasts.csv)
+
+压缩写法使环形方案更难区分目录版本。改用共享城市方案，BGE 的首位识别率从 78.10% 升至 93.55%，E5 从 77.83% 升至 93.63%。Qwen 的核验取自同一批世界中预选的 512 个，因此提供的是重叠样本上的另一个编码器对照。
 
 每个单元格依次列出 Star23 与 Cycle23。归一化均方误差（NMSE）越低，重建越接近真实嵌入。R22 越高，从 22 个候选中认出正确版本的比例越大。见原稿表 1。
 
@@ -41,26 +45,29 @@ BGE-small 和 E5-small 各编码 2,048 个合成测试世界。三种指标分�
 | E5 · Atomic | 0.01514 / 0.02367 | 98.15 / 96.80 |
 | E5 · Compressed | 0.29736 / 0.69517 | 93.63 / 77.83 |
 
-[原始资料](https://github.com/dqswordman/shared-value-embeddings/blob/v1.0.1/reference/primary_contrasts.csv)
+[来源](https://github.com/dqswordman/shared-value-embeddings/blob/v1.0.1/reference/primary_contrasts.csv)
 
-## 检索一个指定事实
+## 目录识别的优势能否延伸到事实检索
 
-对于 BGE 的单句文本嵌入，同实体查询的 nDCG@5 提高 0.12424 个百分点，跨实体查询下降 0.03569 个百分点。对 E5 的压缩文本，共同城市方案辨认正确名录的成功率提高了 15.80 个百分点，均衡查询的 nDCG@5 却下降了 0.03542 个百分点。即使按版本识别效果选好了索引，也还需要用实际要处理的查询检验它。
+BGE 编码逐条事实时，同实体查询的 nDCG@5 增加 0.12424 个百分点，异实体查询减少 0.03569 个百分点。对压缩写法的 E5，目录识别提高 15.80 个百分点的同时，平衡查询 nDCG@5 下降 0.03542 个百分点。两项指标的比较对象不同，连变化的方向也可能不同。
 
-证据来自固定检查点、四人名录和特定的 23 状态方案。Qwen 比较沿用了原测试池的子集。自然文档、更大的编辑空间及独立世界池将检验这一规律的外推范围。
+这些结果来自四人合成目录、六项二元编辑及固定编码器。改变同一编辑模式的表达可以检查稳定性。自然文档和更大的编辑系统可能具有不同的依赖关系，需要另行评估。
 
-## 按世界复算配对差值
+## 以世界为单位复算误差和识别率
 
-CPU 回放读取公开的标量测量，在每个世界内先平均六个条件，再比较两种方案。它核对八项主要对照，并用原来的 10,000 次自助抽样重建 512 个 Qwen 世界的配对区间。归档提供合成输入、观测方案、校准选择和排序记录。为新文本计算嵌入时需要相应的编码器。
+先在同一世界内对六个条件求平均，再比较观测方案。用公开的标量测量和共用的自助抽样索引，可以恢复八项主比较及其同时 95% 区间。配套记录还保留原始事实查询排序，可直接核对下游差值。
 
-用原统计实现对 2,048 个配对世界做同一组自助抽样，可以恢复全部八项同时 95% 区间；整组的临界值为 2.70526。
-
-```sh
+~~~sh
 python -B verify_manifest.py
 python -B reproduce.py --out replay
 python -B check_methods.py
-```
+~~~
 
 ## 引用与材料
 
-[原版论文 · PDF](https://dqswordman.github.io/assets/reports/shared-value-embeddings/manuscript.pdf) · [固定版本与校验值](https://github.com/dqswordman/shared-value-embeddings/releases/tag/v1.0.1) · [结果映射与复现范围](https://github.com/dqswordman/shared-value-embeddings/blob/v1.0.1/docs/reproduction.md) · [交互式证据浏览](https://huggingface.co/spaces/DQSWORDMAN/shared-value-embeddings) · [方法源码与核验说明](https://github.com/dqswordman/shared-value-embeddings/blob/v1.0.1/docs/methods.md)
+- [原版论文 · PDF](https://dqswordman.github.io/assets/reports/shared-value-embeddings/manuscript.pdf)
+- [固定版本与校验值](https://github.com/dqswordman/shared-value-embeddings/releases/tag/v1.0.1)
+- [结果映射与复现范围](https://github.com/dqswordman/shared-value-embeddings/blob/v1.0.1/docs/reproduction.md)
+- [交互式证据浏览](https://huggingface.co/spaces/DQSWORDMAN/shared-value-embeddings)
+- [方法源码与核验说明](https://github.com/dqswordman/shared-value-embeddings/blob/v1.0.1/docs/methods.md)
+- [Guo 等人，未见组合的嵌入重建与评估](https://aclanthology.org/2025.findings-emnlp.1206/)
